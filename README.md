@@ -4,7 +4,20 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-nathandinh67-0A66C2?style=flat)](https://www.linkedin.com/in/nathandinh67/)
 [![Email](https://img.shields.io/badge/Email-n.dinh72943%40gmail.com-555555?style=flat&logo=gmail&logoColor=white)](mailto:n.dinh72943@gmail.com)
 
-## Tech stack
+## Introduction
+
+I'm a full-stack developer in Kitchener, ON, working mainly in C# and JavaScript. I'm the founder and only developer of [Workzo](https://workzo.ca), a client-work platform for freelancers.
+
+## Favourite stack
+
+![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=flat&logo=vuedotjs&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat&logo=dotnet&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+
+Vue on the front end, .NET on the back end, and PostgreSQL for the data.
+
+<details>
+<summary>Everything else I work with</summary>
 
 **Languages**
 
@@ -18,7 +31,6 @@
 
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=flat&logo=dotnet&logoColor=white)
 ![Entity Framework Core](https://img.shields.io/badge/EF%20Core-512BD4?style=flat&logo=dotnet&logoColor=white)
-![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=flat&logo=vuedotjs&logoColor=white)
 ![Nuxt](https://img.shields.io/badge/Nuxt-00DC82?style=flat&logo=nuxt&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
 ![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat&logo=angular&logoColor=white)
@@ -44,3 +56,33 @@
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white)
 ![xUnit](https://img.shields.io/badge/xUnit-5C2D91?style=flat)
 ![Testcontainers](https://img.shields.io/badge/Testcontainers-291A3F?style=flat)
+
+</details>
+
+## Current projects
+
+### [Workzo](https://workzo.ca)
+
+<a href="https://workzo.ca"><img src="public/documents/workzo-social-card-v3.png" alt="Workzo: Client Management, Made Simple."></a>
+
+A client-work platform for freelancers. Discovery, proposals, approved extra costs, documents and invoicing sit on one shared, dated record that both the freelancer and the client can see.
+
+### [Morcoom](https://github.com/Nathan-Dinh/morcoom)
+
+<a href="https://github.com/Nathan-Dinh/morcoom"><img src="public/documents/morcoom-social-card.png" alt="Morcoom: Healthcare Documents, Governed by AI Agents."></a>
+
+A multi-agent platform for processing healthcare documents, where AI agents work in departments with clear authority, escalation, and a lasting record of every decision. Currently in planning.
+
+## Other projects
+
+### [simple-eng](https://github.com/Nathan-Dinh/simple-eng)
+
+<a href="https://github.com/Nathan-Dinh/simple-eng"><img src="public/documents/simple-eng-social-card.png" alt="simple-eng: Software Built Like a Small Agency."></a>
+
+A Claude Code plugin that runs a project like a small consulting agency and keeps what Claude learns about the project in the repository.
+
+### [FleetPredict](https://github.com/Nathan-Dinh/fleetpredicts)
+
+<a href="https://github.com/Nathan-Dinh/fleetpredicts"><img src="public/documents/fleetpredict-social-card.png" alt="FleetPredict: Fix It Before It Breaks Down."></a>
+
+A predictive maintenance platform for vehicle fleets, where an XGBoost model scores each vehicle's risk of needing maintenance.

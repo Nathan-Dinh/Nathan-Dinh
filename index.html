@@ -49,12 +49,12 @@
 
     <div class="tabs" role="tablist" aria-label="Work">
         <button type="button" class="tab" role="tab" id="tab-systems" aria-controls="panel-systems" aria-selected="true" data-hash="systems">Systems</button>
-        <button type="button" class="tab" role="tab" id="tab-builds" aria-controls="panel-builds" aria-selected="false" tabindex="-1" data-hash="builds">Builds</button>
         <button type="button" class="tab" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" tabindex="-1" data-hash="research">Research</button>
+        <button type="button" class="tab" role="tab" id="tab-leetcode" aria-controls="panel-leetcode" aria-selected="false" tabindex="-1" data-hash="leetcode">LeetCode</button>
     </div>
 
     <section class="home-section" id="panel-systems" role="tabpanel" aria-labelledby="tab-systems">
-        <div class="carousel-stage" id="carousel-stage" aria-roledescription="carousel" aria-label="Systems">
+        <div class="card-grid">
             <article class="card" tabindex="-1">
                 <img class="card-image" src="public/documents/workzo-social-card-v3.png" width="1200" height="630" alt="Workzo: Client Management, Made Simple. Clients, proposals, projects, and invoices in one place, with every change on the record.">
                 <div class="card-body">
@@ -77,18 +77,74 @@
                     </ul>
                 </div>
             </article>
-        </div>
-    </section>
-
-    <section class="home-section" id="panel-builds" role="tabpanel" aria-labelledby="tab-builds" hidden>
-        <div class="placeholder-stage">
-            <p class="card-placeholder">Coming soon</p>
+            <article class="card" tabindex="-1">
+                <img class="card-image" src="public/documents/simple-eng-social-card.png" width="1200" height="630" alt="simple-eng: Software Built Like a Small Agency. A Claude Code plugin that routes work to agents and keeps the project's memory in the repo.">
+                <div class="card-body">
+                    <h3><a href="pages/builds/simple-eng.html">simple-eng</a></h3>
+                    <p>A Claude Code plugin that runs a project like a small consulting agency, with build and specialist agents, and keeps what Claude learns about the project in the repository.</p>
+                    <ul class="tags" aria-label="Tech stack">
+                        <li>Python</li>
+                        <li>Claude Code</li>
+                        <li>unittest</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="card" tabindex="-1">
+                <img class="card-image" src="public/documents/fleetpredict-social-card.png" width="1200" height="630" alt="FleetPredict: Fix It Before It Breaks Down. Predictive maintenance for vehicle fleets, with each vehicle's risk scored by machine learning.">
+                <div class="card-body">
+                    <h3><a href="pages/builds/fleetpredict.html">FleetPredict</a></h3>
+                    <p>A predictive maintenance platform for vehicle fleets. An XGBoost model scores each vehicle's risk of needing maintenance, and a dashboard shows the health of the whole fleet.</p>
+                    <ul class="tags" aria-label="Tech stack">
+                        <li>Vue 3</li>
+                        <li>TypeScript</li>
+                        <li>Fastify</li>
+                        <li>Python</li>
+                        <li>FastAPI</li>
+                        <li>XGBoost</li>
+                        <li>Redis</li>
+                        <li>n8n</li>
+                        <li>Supabase</li>
+                        <li>Docker</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="card" tabindex="-1">
+                <img class="card-image" src="public/documents/morcoom-social-card.png" width="1200" height="630" alt="Morcoom: Healthcare Documents, Governed by AI Agents. Agents work in departments with clear authority, escalation, and a lasting record of every decision.">
+                <div class="card-body">
+                    <h3><a href="pages/builds/morcoom.html">Morcoom</a></h3>
+                    <p>A planned multi-agent platform for healthcare documents, with AI agents organized into departments under formal governance.</p>
+                </div>
+            </article>
         </div>
     </section>
 
     <section class="home-section" id="panel-research" role="tabpanel" aria-labelledby="tab-research" hidden>
-        <div class="placeholder-stage">
-            <p class="card-placeholder">Coming soon</p>
+        <div class="problem-stage">
+            <ul class="problem-list">
+                <li>
+                    <a href="pages/research/cpu-arithmetic.html">
+                        <span class="problem-title">How a CPU adds, compares and divides</span>
+                        <span class="problem-difficulty">Note</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="home-section" id="panel-leetcode" role="tabpanel" aria-labelledby="tab-leetcode" hidden>
+        <div class="problem-stage">
+            <div class="problem-head" aria-hidden="true">
+                <span>Title</span>
+                <span>Difficulty</span>
+            </div>
+            <ul class="problem-list">
+                <li>
+                    <a href="pages/leetcode/fizz-buzz.html">
+                        <span class="problem-title">412. Fizz Buzz</span>
+                        <span class="problem-difficulty">Easy</span>
+                    </a>
+                </li>
+            </ul>
         </div>
     </section>
 
@@ -105,7 +161,6 @@
         <p class="footer-name" aria-hidden="true">Nathan Dinh</p>
     </footer>
 
-    <script src="public/carousel.js"></script>
     <script src="public/script.js"></script>
 </body>
 </html>

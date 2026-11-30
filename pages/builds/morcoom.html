@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morcoom: Governed AI for Healthcare Documents | Nathan Dinh</title>
+    <meta name="description" content="Morcoom is a planned multi-agent platform for processing healthcare documents, with AI agents organized into departments under formal governance.">
+    <link rel="canonical" href="https://nathandinh.com/pages/builds/morcoom.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Morcoom: Governed AI for Healthcare Documents | Nathan Dinh">
+    <meta property="og:description" content="Morcoom is a planned multi-agent platform for processing healthcare documents, with AI agents organized into departments under formal governance.">
+    <meta property="og:url" content="https://nathandinh.com/pages/builds/morcoom.html">
+    <meta property="og:image" content="https://nathandinh.com/public/documents/morcoom-social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Morcoom: Healthcare Documents, Governed by AI Agents.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../public/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="socials" aria-label="Social links">
+            <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+            <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+            <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+            <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+        </nav>
+    </header>
+
+    <main class="project-page">
+        <a class="up-layer" href="../../index.html#systems" aria-label="Back to Systems"><span aria-hidden="true">&larr;</span> Back to Systems</a>
+
+        <div class="article-header">
+            <p class="eyebrow">Build</p>
+            <h1>Morcoom</h1>
+            <p class="lead">A healthcare document platform run by AI agents that work inside a formal chain of authority.</p>
+            <dl class="article-meta">
+                <div>
+                    <dt>Status</dt>
+                    <dd>In planning</dd>
+                </div>
+                <div>
+                    <dt>License</dt>
+                    <dd>Apache 2.0</dd>
+                </div>
+                <div>
+                    <dt>Source</dt>
+                    <dd><a class="project-link" href="https://github.com/Nathan-Dinh/morcoom">GitHub</a></dd>
+                </div>
+            </dl>
+        </div>
+
+        <img class="project-image" src="../../public/documents/morcoom-social-card.png" width="1200" height="630" alt="Morcoom: Healthcare Documents, Governed by AI Agents. Agents work in departments with clear authority, escalation, and a lasting record of every decision.">
+
+        <p>
+            Morcoom is a multi-agent system for processing healthcare documents. It receives
+            documents, extracts their information, classifies them, matches them to patient records,
+            and routes them through configurable workflows.
+        </p>
+        <p>
+            Instead of treating AI agents as separate tools, it organizes them into departments with
+            set responsibilities, authority and decision-making limits. The project is in the planning
+            stage: the overview and development workflow are written, and the code comes next.
+        </p>
+
+        <h2>The problem</h2>
+        <p>
+            Healthcare organizations handle a large volume of documents from outside providers,
+            laboratories, specialists and patients. Processing them by hand creates administrative
+            work, delays and inconsistent data, and makes it hard to see where things stand.
+        </p>
+        <p>Automating that work with AI brings its own risks:</p>
+        <ul>
+            <li>Agents may make decisions outside what they're meant to handle.</li>
+            <li>Agents may disagree about the right outcome.</li>
+            <li>AI-generated information may contain errors.</li>
+            <li>Decisions may not have enough evidence behind them, or a clear record of how they were made.</li>
+            <li>Knowledge can be lost when an agent or model is replaced.</li>
+        </ul>
+
+        <h2>The approach</h2>
+        <p>
+            Morcoom follows the Hierarchical Agentic AI Governance Architecture
+            (<a href="https://www.scirp.org/journal/paperinformation?paperid=154485">HAAGA</a>), which
+            gives an AI organization formal decision rights, escalation rules and accountability. It is
+            built in four connected layers:
+        </p>
+        <ul>
+            <li><strong>Governance:</strong> who is allowed to decide what.</li>
+            <li><strong>Administration:</strong> managing the departments and their work.</li>
+            <li><strong>Operations:</strong> the agents that process documents.</li>
+            <li><strong>Organizational memory:</strong> a lasting record of recommendations, evidence, decisions and outcomes.</li>
+        </ul>
+        <p>
+            When a decision goes beyond an agent's authority, doesn't have enough evidence, or leaves
+            departments in disagreement, it is escalated up the hierarchy. The long-term goal is to
+            show that an AI organization can run ongoing healthcare administration while staying
+            governed, consistent over time and accountable.
+        </p>
+    </main>
+
+    <footer>
+        <div class="footer-bar">
+            <nav class="socials" aria-label="Footer social links">
+                <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+                <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+                <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+                <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+            </nav>
+            <p>&copy; 2026 Nathan Dinh</p>
+        </div>
+        <p class="footer-name" aria-hidden="true">Nathan Dinh</p>
+    </footer>
+
+    <script src="../../public/script.js"></script>
+</body>
+</html>

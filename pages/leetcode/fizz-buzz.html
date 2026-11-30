@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fizz Buzz: LeetCode 412, Two Ways | Nathan Dinh</title>
+    <meta name="description" content="Two solutions to LeetCode 412, Fizz Buzz: one that divides and one that counts, and why I prefer the first.">
+    <link rel="canonical" href="https://nathandinh.com/pages/leetcode/fizz-buzz.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fizz Buzz: LeetCode 412, Two Ways | Nathan Dinh">
+    <meta property="og:description" content="Two solutions to LeetCode 412, Fizz Buzz: one that divides and one that counts, and why I prefer the first.">
+    <meta property="og:url" content="https://nathandinh.com/pages/leetcode/fizz-buzz.html">
+    <link rel="icon" href="../../public/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="socials" aria-label="Social links">
+            <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+            <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+            <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+            <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+        </nav>
+    </header>
+
+    <main class="project-page">
+        <a class="up-layer" href="../../index.html#leetcode" aria-label="Back to LeetCode"><span aria-hidden="true">&larr;</span> Back to LeetCode</a>
+
+        <div class="article-header">
+            <p class="eyebrow">LeetCode 412</p>
+            <h1>Fizz Buzz</h1>
+            <p class="lead">Two ways to solve it, one that divides and one that counts, and why I still prefer dividing.</p>
+            <dl class="article-meta">
+                <div>
+                    <dt>Difficulty</dt>
+                    <dd>Easy</dd>
+                </div>
+                <div>
+                    <dt>Language</dt>
+                    <dd>Python</dd>
+                </div>
+                <div>
+                    <dt>Problem</dt>
+                    <dd><a class="project-link" href="https://leetcode.com/problems/fizz-buzz/">leetcode.com</a></dd>
+                </div>
+            </dl>
+        </div>
+
+        <p>
+            I'm preparing for interviews again, so I went back to an old LeetCode question to see if
+            I could solve it another way. My first solution divides. My new one counts instead.
+        </p>
+
+        <h2>The problem</h2>
+        <p>
+            Given an integer <code>n</code>, return a list of strings for the numbers 1 to
+            <code>n</code>. Each entry is:
+        </p>
+        <ul>
+            <li><code>"FizzBuzz"</code> if the number is divisible by both 3 and 5,</li>
+            <li><code>"Fizz"</code> if it's divisible by 3,</li>
+            <li><code>"Buzz"</code> if it's divisible by 5,</li>
+            <li>otherwise the number itself, as a string.</li>
+        </ul>
+        <p>For example, <code>n = 5</code> gives <code>["1", "2", "Fizz", "4", "Buzz"]</code>.</p>
+
+        <h2>Solution 1: dividing</h2>
+        <p>
+            My first solution used the usual pattern: for each number, check whether it divides
+            evenly by 3 and by 5, using the remainder operator (<code>%</code>). Each match adds its
+            word to the string, so a multiple of 15 gets both <code>"Fizz"</code> and
+            <code>"Buzz"</code> without needing a check of its own. If neither matched, the string
+            is still empty and the number is used instead.
+        </p>
+        <figure class="code-figure">
+            <figcaption>Python</figcaption>
+            <pre class="code-block"><code class="language-python">class Solution(object):
+    def fizzBuzz(self, n):
+        """
+        :type n: int
+        :rtype: List[str]
+        """
+        answer = []
+
+        for i in range(1, n + 1):
+            answer_str = ""
+
+            if i % 3 == 0:
+                answer_str += "Fizz"
+
+            if i % 5 == 0:
+                answer_str += "Buzz"
+
+            if len(answer_str) == 0:
+                answer.append(str(i))
+            else:
+                answer.append(answer_str)
+
+        return answer</code></pre>
+        </figure>
+        <p>I submitted this solution to LeetCode three times. All three were accepted:</p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <caption>LeetCode submissions</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Status</th>
+                        <th scope="col">Runtime</th>
+                        <th scope="col">Memory</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Accepted</td><td>1 ms</td><td>13.1 MB</td></tr>
+                    <tr><td>Accepted</td><td>2 ms</td><td>13.3 MB</td></tr>
+                    <tr><td>Accepted</td><td>1 ms</td><td>13.2 MB</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            The same code ran in 1 ms twice and 2 ms once, so a millisecond either way is normal
+            variation between runs, not a difference in the code.
+        </p>
+
+        <h2>Solution 2: counting</h2>
+        <p>
+            My new solution doesn't divide at all. It keeps two counters holding the next multiple
+            of 3 and the next multiple of 5. When the loop reaches one, it adds the word and moves
+            that counter on to the following multiple.
+        </p>
+        <figure class="code-figure">
+            <figcaption>Python</figcaption>
+            <pre class="code-block"><code class="language-python">class Solution(object):
+    def fizzBuzz(self, n):
+        """
+        :type n: int
+        :rtype: List[str]
+        """
+        fizz = 3
+        buzz = 5
+        res = []
+
+        for i in range(1, n + 1):
+
+            fizzbuzz = ""
+
+            if i == fizz:
+                fizz += 3
+                fizzbuzz += "Fizz"
+
+            if i == buzz:
+                buzz += 5
+                fizzbuzz += "Buzz"
+
+            if fizzbuzz == "":
+                fizzbuzz = str(i)
+
+            res.append(fizzbuzz)
+
+        return res</code></pre>
+        </figure>
+        <p>I also submitted this solution three times, and all three were accepted:</p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <caption>LeetCode submissions</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Status</th>
+                        <th scope="col">Runtime</th>
+                        <th scope="col">Memory</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Accepted</td><td>1 ms</td><td>13.2 MB</td></tr>
+                    <tr><td>Accepted</td><td>1 ms</td><td>13.2 MB</td></tr>
+                    <tr><td>Accepted</td><td>1 ms</td><td>13.1 MB</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            This table shows the counters as the loop reaches each number. A counter only changes
+            when it matches:
+        </p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <caption>The counters for the first 15 numbers</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Number</th>
+                        <th scope="col">Next fizz</th>
+                        <th scope="col">Next buzz</th>
+                        <th scope="col">Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>3</td><td>5</td><td>1</td></tr>
+                    <tr><td>2</td><td>3</td><td>5</td><td>2</td></tr>
+                    <tr><td>3</td><td><mark>3</mark> &rarr; 6</td><td>5</td><td>Fizz</td></tr>
+                    <tr><td>4</td><td>6</td><td>5</td><td>4</td></tr>
+                    <tr><td>5</td><td>6</td><td><mark>5</mark> &rarr; 10</td><td>Buzz</td></tr>
+                    <tr><td>6</td><td><mark>6</mark> &rarr; 9</td><td>10</td><td>Fizz</td></tr>
+                    <tr><td colspan="4" class="data-table-gap">&hellip;</td></tr>
+                    <tr><td>15</td><td><mark>15</mark> &rarr; 18</td><td><mark>15</mark> &rarr; 20</td><td>FizzBuzz</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Comparing the two</h2>
+        <div class="table-wrap">
+            <table class="data-table">
+                <caption>Both solutions compared</caption>
+                <thead>
+                    <tr>
+                        <th scope="col"></th>
+                        <th scope="col">Dividing</th>
+                        <th scope="col">Counting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Work per number</th><td>Two divisions</td><td>Two comparisons, sometimes an addition</td></tr>
+                    <tr><th scope="row">Time</th><td>O(n)</td><td>O(n)</td></tr>
+                    <tr><th scope="row">Extra space</th><td>O(1)</td><td>O(1)</td></tr>
+                    <tr><th scope="row">Runtime on LeetCode</th><td>1&ndash;2 ms</td><td>1 ms</td></tr>
+                    <tr><th scope="row">Memory on LeetCode</th><td>13.1&ndash;13.3 MB</td><td>13.1&ndash;13.2 MB</td></tr>
+                    <tr><th scope="row">Can check any number on its own</th><td>Yes</td><td>No, only when counting up from 1</td></tr>
+                    <tr><th scope="row">Adding a new rule</th><td>One more <code>if</code></td><td>One more counter and <code>if</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            <strong>Speed.</strong> On paper, counting wins. Comparing and adding are cheaper for a
+            CPU than dividing. In practice the gap is too small to see. Compilers often replace
+            division by a fixed number like 3 or 5 with faster instructions, and one division costs
+            little next to building a string and adding it to the list. My submissions agree:
+            counting ran in 1 ms every time, and dividing ran in 1 ms twice and 2 ms once. Memory
+            was about 13 MB for both. Both solutions do a fixed amount of work per number, so that
+            won't change as <code>n</code> grows.
+        </p>
+        <p>
+            <strong>Correctness.</strong> This is where they really differ. The remainder check only
+            needs the number, so it gives the right answer for any number in any order. The counters
+            are only right because the loop goes through every number starting from 1. For example,
+            if the loop started at 4, <code>fizz</code> would still be 3. The loop is already past
+            it, so it would never match, and no number would ever get "Fizz". Skipping numbers or
+            counting backwards breaks it the same way.
+        </p>
+        <p>
+            <strong>Readability.</strong> In the dividing version, each check only answers a
+            question. In the counting version, each check also changes a counter, so to understand
+            one line you have to know what every earlier step did to <code>fizz</code> and
+            <code>buzz</code>. That extra state is easy to get wrong, especially if the rules change
+            or a third word is added.
+        </p>
+
+        <h2>Which one I prefer</h2>
+        <p>
+            The counting version is a little faster in theory, but it only works if the loop counts
+            up from 1. That's why I still prefer my first solution. Writing the second one made me
+            check how much an optimisation actually saves before using it.
+        </p>
+    </main>
+
+    <footer>
+        <div class="footer-bar">
+            <nav class="socials" aria-label="Footer social links">
+                <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+                <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+                <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+                <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+            </nav>
+            <p>&copy; 2026 Nathan Dinh</p>
+        </div>
+        <p class="footer-name" aria-hidden="true">Nathan Dinh</p>
+    </footer>
+
+    <!-- Syntax highlighting. Prism's core includes JavaScript; Python is a separate component.
+         The colors come from styles.css, not a Prism theme. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="../../public/script.js"></script>
+</body>
+</html>

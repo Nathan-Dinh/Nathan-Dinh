@@ -89,7 +89,7 @@
     // Anything in a closed tab is skipped. A tab is only selected by this; Enter opens it, so
     // Right can carry on past the tabs to the open section's cards.
     var allOptions = Array.prototype.slice.call(
-        document.querySelectorAll('.socials a, [role="tab"], .card, .project-page a')
+        document.querySelectorAll('.socials a, [role="tab"], .card, .problem-list a, .project-page a')
     );
 
     function visibleOptions() {
@@ -146,10 +146,15 @@
     }
 
     function selectOption(option) {
-        // preventScroll stops the browser sliding the carousel's contents sideways to reach a card.
         option.focus({ preventScroll: true });
-        (option.closest('.carousel-stage') || option).scrollIntoView({ block: 'nearest' });
+        option.scrollIntoView({ block: 'nearest' });
     }
+
+    // A click anywhere on a project card opens its page, through the title's link.
+    document.addEventListener('click', function (event) {
+        var card = event.target.closest('.card');
+        if (card && !event.target.closest('a')) card.querySelector('a').click();
+    });
 
     // Up and Down scroll the page, and Left and Right choose a link or card.
     // Enter opens whatever is selected. Backspace goes up a layer on pages that have one.

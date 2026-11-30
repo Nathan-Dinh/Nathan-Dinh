@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>simple-eng: A Claude Code Plugin | Nathan Dinh</title>
+    <meta name="description" content="simple-eng is a Claude Code plugin by Nathan Dinh that runs a project like a small consulting agency and saves what Claude learns about the project in the repository.">
+    <link rel="canonical" href="https://nathandinh.com/pages/builds/simple-eng.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="simple-eng: A Claude Code Plugin | Nathan Dinh">
+    <meta property="og:description" content="simple-eng is a Claude Code plugin by Nathan Dinh that runs a project like a small consulting agency and saves what Claude learns about the project in the repository.">
+    <meta property="og:url" content="https://nathandinh.com/pages/builds/simple-eng.html">
+    <meta property="og:image" content="https://nathandinh.com/public/documents/simple-eng-social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="simple-eng: Software Built Like a Small Agency.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../public/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="socials" aria-label="Social links">
+            <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+            <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+            <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+            <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+        </nav>
+    </header>
+
+    <main class="project-page">
+        <a class="up-layer" href="../../index.html#systems" aria-label="Back to Systems"><span aria-hidden="true">&larr;</span> Back to Systems</a>
+
+        <div class="article-header">
+            <p class="eyebrow">Build</p>
+            <h1>simple-eng</h1>
+            <p class="lead">A Claude Code plugin for building production-ready software that stays easy to change as it grows.</p>
+            <dl class="article-meta">
+                <div>
+                    <dt>Type</dt>
+                    <dd>Claude Code plugin</dd>
+                </div>
+                <div>
+                    <dt>Language</dt>
+                    <dd>Python</dd>
+                </div>
+                <div>
+                    <dt>Source</dt>
+                    <dd><a class="project-link" href="https://github.com/Nathan-Dinh/simple-eng">GitHub</a></dd>
+                </div>
+            </dl>
+        </div>
+
+        <img class="project-image" src="../../public/documents/simple-eng-social-card.png" width="1200" height="630" alt="simple-eng: Software Built Like a Small Agency. A Claude Code plugin that routes work to agents and keeps the project's memory in the repo.">
+
+        <p>
+            simple-eng works like a small consulting agency. The Claude session is the lead. It sends
+            work to build agencies (Discovery, Design and Delivery) and has specialist agencies
+            (DevOps, Security, Performance, Testing, and Legal and compliance) review it.
+        </p>
+        <p>
+            Everything Claude learns about a project is saved in the repository: the rules it follows,
+            where the work stands, and the product, design and architecture documents. Nothing is lost
+            after <code>/clear</code>, compaction, or a new session.
+        </p>
+
+        <h2>How it works</h2>
+        <ul>
+            <li><strong>The lead routes each task.</strong> A small change needs no ceremony. A larger one goes through only the stages it needs, and specialists join when a task touches their area, such as Security for anything involving sign-in or user input.</li>
+            <li><strong>Models match the work.</strong> Searching and routine edits run on a small model, writing code and tests on a mid-sized one, and design decisions and in-depth reviews on the largest. Reviews start with a cheap checklist and only go deeper when something is flagged.</li>
+            <li><strong>Big steps are approved in chat.</strong> Before choosing architecture, changing a database schema, adding a dependency, deleting files or deploying, Claude explains the trade-offs and waits for a go-ahead. The reason for each decision is written into the relevant document.</li>
+            <li><strong>Standards scale with the project.</strong> Each agency checks a list of pass/fail rules. A prototype skips things like alerts and load testing; a production app doesn't. Secrets, authorization, input validation and tenant isolation apply at every stage.</li>
+        </ul>
+
+        <h2>The file index</h2>
+        <p>
+            Claude finds its way around a codebase through a file index with one line per file: what
+            the file is for, which business area and layer it belongs to, the symbols it defines, and
+            what it imports and links to. Imports are parsed automatically for Python and
+            JavaScript/TypeScript, and hooks update the index after each edit and again when Claude
+            finishes, which catches moved and deleted files.
+        </p>
+        <p>
+            Instead of reading the whole codebase, Claude asks the index for just the files a task
+            needs:
+        </p>
+        <figure class="code-figure">
+            <figcaption>Shell</figcaption>
+            <pre class="code-block"><code>simple-eng annotations --area payments
+simple-eng annotations --related-to src/orders.py
+simple-eng annotations --search "refund"</code></pre>
+        </figure>
+        <p>
+            When an area grows to 15 files, Claude can propose a project agent that knows that part of
+            the code.
+        </p>
+
+        <h2>Built with</h2>
+        <ul>
+            <li><strong>Python 3.9+</strong> with no other dependencies, for the command-line tool and the hooks.</li>
+            <li><strong>Claude Code</strong> skills, agents and hooks, packaged as a plugin.</li>
+            <li><strong>unittest</strong> for the test suite, plus a <code>validate</code> command that checks the plugin's skills, agents, references and size budgets.</li>
+        </ul>
+    </main>
+
+    <footer>
+        <div class="footer-bar">
+            <nav class="socials" aria-label="Footer social links">
+                <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+                <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+                <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+                <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+            </nav>
+            <p>&copy; 2026 Nathan Dinh</p>
+        </div>
+        <p class="footer-name" aria-hidden="true">Nathan Dinh</p>
+    </footer>
+
+    <script src="../../public/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetPredict: Predictive Maintenance for Fleets | Nathan Dinh</title>
+    <meta name="description" content="FleetPredict is a predictive maintenance platform for vehicle fleets. A machine learning model scores each vehicle's risk of needing maintenance.">
+    <link rel="canonical" href="https://nathandinh.com/pages/builds/fleetpredict.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FleetPredict: Predictive Maintenance for Fleets | Nathan Dinh">
+    <meta property="og:description" content="FleetPredict is a predictive maintenance platform for vehicle fleets. A machine learning model scores each vehicle's risk of needing maintenance.">
+    <meta property="og:url" content="https://nathandinh.com/pages/builds/fleetpredict.html">
+    <meta property="og:image" content="https://nathandinh.com/public/documents/fleetpredict-social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FleetPredict: Fix It Before It Breaks Down.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../public/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="socials" aria-label="Social links">
+            <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+            <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+            <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+            <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+        </nav>
+    </header>
+
+    <main class="project-page">
+        <a class="up-layer" href="../../index.html#systems" aria-label="Back to Systems"><span aria-hidden="true">&larr;</span> Back to Systems</a>
+
+        <div class="article-header">
+            <p class="eyebrow">Build</p>
+            <h1>FleetPredict</h1>
+            <p class="lead">A predictive maintenance platform for vehicle fleets, so operators can fix vehicles before they break down.</p>
+            <dl class="article-meta">
+                <div>
+                    <dt>Type</dt>
+                    <dd>Course project, INFO3220</dd>
+                </div>
+                <div>
+                    <dt>When</dt>
+                    <dd>Winter 2026</dd>
+                </div>
+                <div>
+                    <dt>Source</dt>
+                    <dd><a class="project-link" href="https://github.com/Nathan-Dinh/fleetpredicts">GitHub</a></dd>
+                </div>
+            </dl>
+        </div>
+
+        <img class="project-image" src="../../public/documents/fleetpredict-social-card.png" width="1200" height="630" alt="FleetPredict: Fix It Before It Breaks Down. Predictive maintenance for vehicle fleets, with each vehicle's risk scored by machine learning.">
+
+        <p>
+            FleetPredict is for fleet operators, such as logistics, transit, rental and commercial
+            vehicle companies, who want less downtime and fewer unplanned repairs. A machine learning
+            model scores each vehicle's risk of needing maintenance, and a web dashboard shows the
+            health of the whole fleet, which vehicles are flagged, and what to do next.
+        </p>
+        <p>
+            Operators also use it day to day: adding vehicles, logging trips with routes on a map,
+            recording maintenance, and running safety checks and driver vehicle inspection reports
+            (DVIRs).
+        </p>
+
+        <img class="project-image" src="../../public/documents/fleetpredict-dashboard.png" width="2880" height="1554" loading="lazy" alt="The FleetPredict dashboard: counts of total, available, in-use and in-maintenance vehicles, a chart of vehicles by status, and a list of recently added vehicles.">
+
+        <h2>How a prediction is made</h2>
+        <p>
+            Scoring a vehicle can take a moment, so it happens in the background instead of making the
+            user wait:
+        </p>
+        <ol>
+            <li>When a vehicle is added, the API saves a pending prediction and publishes an event.</li>
+            <li>An n8n workflow picks up the event and sends the vehicle's details to the ML service.</li>
+            <li>The ML service scores the vehicle with an XGBoost model and puts the result on a Redis queue.</li>
+            <li>A worker in the API takes the result off the queue and completes the pending prediction.</li>
+        </ol>
+        <p>
+            The model looks at seven things: mileage, vehicle age, number of past services,
+            maintenance history, and the condition of the tires, brakes and battery. It returns a
+            probability, which is sorted into one of three tiers: <strong>Healthy</strong> below 0.5,
+            <strong>Attention Needed</strong> from 0.5, and <strong>Maintenance Required</strong> from 0.7.
+        </p>
+
+        <h2>Built with</h2>
+        <ul>
+            <li><strong>Front end:</strong> Vue 3, Vite, Vuetify, Tailwind CSS, Pinia, Mapbox GL and Chart.js.</li>
+            <li><strong>API:</strong> Node 22 and Fastify 5 in TypeScript, with Zod for validation, split into domain, application, infrastructure and presentation layers.</li>
+            <li><strong>ML service:</strong> Python 3.12, FastAPI, XGBoost, scikit-learn and pandas, with notebooks for exploring the data, preprocessing, training and evaluation.</li>
+            <li><strong>Infrastructure:</strong> Supabase (PostgreSQL), Redis, n8n and Nginx, run with Docker Compose. Auth0 handles sign-in.</li>
+        </ul>
+    </main>
+
+    <footer>
+        <div class="footer-bar">
+            <nav class="socials" aria-label="Footer social links">
+                <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+                <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+                <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+                <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+            </nav>
+            <p>&copy; 2026 Nathan Dinh</p>
+        </div>
+        <p class="footer-name" aria-hidden="true">Nathan Dinh</p>
+    </footer>
+
+    <script src="../../public/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How a CPU Adds, Compares and Divides | Nathan Dinh</title>
+    <meta name="description" content="Notes on what adding, comparing and dividing cost in a CPU, and how compilers avoid dividing by a fixed number.">
+    <link rel="canonical" href="https://nathandinh.com/pages/research/cpu-arithmetic.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How a CPU Adds, Compares and Divides | Nathan Dinh">
+    <meta property="og:description" content="Notes on what adding, comparing and dividing cost in a CPU, and how compilers avoid dividing by a fixed number.">
+    <meta property="og:url" content="https://nathandinh.com/pages/research/cpu-arithmetic.html">
+    <link rel="icon" href="../../public/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="socials" aria-label="Social links">
+            <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+            <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+            <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+            <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+        </nav>
+    </header>
+
+    <main class="project-page">
+        <a class="up-layer" href="../../index.html#research" aria-label="Back to Research"><span aria-hidden="true">&larr;</span> Back to Research</a>
+
+        <div class="article-header">
+            <p class="eyebrow">Research note</p>
+            <h1>How a CPU adds, compares and divides</h1>
+            <p class="lead">What each operation costs in the hardware.</p>
+            <dl class="article-meta">
+                <div>
+                    <dt>Topic</dt>
+                    <dd>CPU arithmetic</dd>
+                </div>
+                <div>
+                    <dt>Written</dt>
+                    <dd>November 2026</dd>
+                </div>
+                <div>
+                    <dt>Came from</dt>
+                    <dd><a class="project-link" href="../leetcode/fizz-buzz.html">Fizz Buzz</a></dd>
+                </div>
+            </dl>
+        </div>
+
+        <p>
+            I solved <a href="../leetcode/fizz-buzz.html">Fizz Buzz</a> two ways: one divides, and
+            the other only compares and adds. I wanted to know what those operations cost in the
+            hardware. These are my notes.
+        </p>
+
+        <nav class="page-contents" aria-label="On this page">
+            <p class="page-contents-title">On this page</p>
+            <ol>
+                <li><a href="#core-concepts">Core concepts</a></li>
+                <li><a href="#operations">How each operation works</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ol>
+        </nav>
+
+        <section class="page-part" id="core-concepts" aria-labelledby="core-concepts-title">
+            <h2 id="core-concepts-title">Core concepts</h2>
+            <p>Terms used in the rest of this note.</p>
+
+            <h3>Registers</h3>
+            <p>
+                A CPU can only do maths on numbers in its <strong>registers</strong>: a few storage
+                spots built into the processor, each holding one number. Most desktop and laptop CPUs
+                have 16, with names like <code>rax</code> and <code>rcx</code>.
+            </p>
+            <p>
+                A CPU is like someone doing maths at a desk. Main memory (RAM) is a filing cabinet
+                across the room. It holds billions of numbers, but every trip to it takes time.
+                Registers are a few sticky notes on the desk, and the maths can only be done on
+                those. To add two numbers stored in RAM, the CPU:
+            </p>
+            <ol>
+                <li>copies the first number into a register,</li>
+                <li>copies the second number into another register,</li>
+                <li>adds them and puts the answer in a register,</li>
+                <li>copies the answer back to RAM if it needs to be kept.</li>
+            </ol>
+            <p>
+                Step 3 is fast. Steps 1, 2 and 4 are trips to the cabinet, and they're slow. So the
+                CPU keeps numbers it uses often, like a loop counter, in registers.
+            </p>
+
+            <h3>Bits and "64-bit"</h3>
+            <p>
+                Computers store numbers as ones and zeros, called <strong>bits</strong>. A 64-bit CPU
+                has 64-bit registers, so it can add, compare or divide 64-bit numbers in one step.
+                Larger numbers have to be split up and handled in pieces.
+            </p>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Largest whole number each size can hold</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Bits</th>
+                            <th scope="col">Largest number</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>8</td><td>255</td></tr>
+                        <tr><td>32</td><td>About 4 billion</td></tr>
+                        <tr><td>64</td><td>About 18 quintillion (18 followed by 18 zeros)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Cycles and caches</h3>
+            <p>
+                CPU time is measured in <strong>cycles</strong>. One cycle is one tick of the CPU's
+                clock, about 0.25 nanoseconds at 4 GHz.
+            </p>
+            <p>
+                Between the registers and RAM are <strong>caches</strong>: smaller stores that keep
+                recently used numbers closer to the CPU, like a shelf next to the desk. The further
+                away a number is, the longer it takes to read:
+            </p>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Rough time to read a number</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Where</th>
+                            <th scope="col">Cycles</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Register</td><td>None, it's part of the instruction</td></tr>
+                        <tr><td>L1 cache</td><td>About 4</td></tr>
+                        <tr><td>L2 cache</td><td>About 12</td></tr>
+                        <tr><td>L3 cache</td><td>About 40</td></tr>
+                        <tr><td>Main memory (RAM)</td><td>200 or more</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Instructions and assembly</h3>
+            <p>
+                A CPU runs <strong>instructions</strong>, simple steps like "add these two registers"
+                or "jump to this line". Every program ends up as a list of them.
+                <strong>Assembly</strong> is the written form of those instructions, one per line.
+                The examples here are x86 assembly, used by most Intel and AMD CPUs. They use
+                <code>eax</code> and <code>ecx</code>, the lower 32 bits of <code>rax</code> and
+                <code>rcx</code>.
+            </p>
+
+            <h3>The pipeline and branch prediction</h3>
+            <p>
+                A CPU works like an assembly line, called a <strong>pipeline</strong>. It starts the
+                next 10 to 20 instructions before the current one is done, and runs any that don't
+                need the current result early.
+            </p>
+            <p>
+                An <code>if</code> turns into a <strong>conditional jump</strong>, an instruction
+                that either skips ahead or carries on. The pipeline reaches it before it knows which
+                way to go, so it guesses and keeps working. This is
+                <strong>branch prediction</strong>. A right guess costs almost nothing. A wrong guess
+                means throwing that work away and starting again, about
+                <strong>15 to 20 cycles</strong>.
+            </p>
+            <p>
+                Because instructions overlap, you can't add up their cycles to get a total. A loop's
+                speed depends mostly on its longest chain of steps that each wait for the one before,
+                and on how often the CPU guesses wrong.
+            </p>
+        </section>
+
+        <section class="page-part" id="operations" aria-labelledby="operations-title">
+            <h2 id="operations-title">How each operation works</h2>
+
+            <h3>Addition</h3>
+            <p>
+                A circuit called an <strong>adder</strong> adds binary numbers the way you add on
+                paper, column by column, carrying a 1 when a column overflows:
+            </p>
+            <pre class="code-block"><code>    0101   (5)
+  + 0011   (3)
+  ------
+    1000   (8)</code></pre>
+            <p>
+                Adders in current CPUs work out all the carries at once instead of one column at a
+                time. This is called carry-lookahead. A 64-bit addition takes about
+                <strong>1 cycle</strong>, and a CPU can do several in the same cycle.
+            </p>
+
+            <h3>Comparison</h3>
+            <p>A CPU has no circuit just for "is equal". To check <code>a == b</code>, it:</p>
+            <ol>
+                <li>runs <code>cmp</code>, which subtracts <code>b</code> from <code>a</code>, drops the answer and keeps a few one-bit <strong>flags</strong> about it. If the answer was 0, the zero flag is set, meaning the two were equal.</li>
+                <li>runs a conditional jump that reads the flag and either skips the <code>if</code> body or runs it.</li>
+            </ol>
+            <figure class="code-figure">
+                <figcaption>x86 assembly</figcaption>
+                <pre class="code-block"><code class="language-nasm">cmp  eax, ecx      ; i - fizz, keep only the flags
+jne  skip          ; not equal: skip the if body
+add  ecx, 3        ; fizz += 3
+skip:</code></pre>
+            </figure>
+            <p>
+                The subtraction costs the same as an addition, about 1 cycle. The jump relies on
+                branch prediction. Fizz Buzz repeats every 15 numbers, and CPUs learn short patterns
+                like that well, so most guesses are right. Still, one wrong guess costs more than all
+                the arithmetic.
+            </p>
+
+            <h3>Division</h3>
+            <p>
+                Division can't be done in one step. The hardware works like long division: it finds a
+                few bits of the answer at a time, and each round waits for the one before. A divide
+                takes about <strong>10 to 40 cycles</strong>, depending on the CPU and the size of
+                the numbers. Older CPUs are slower, especially with 64-bit numbers.
+            </p>
+            <p>
+                On x86, one divide gives both the answer and the remainder, so <code>i % 3</code>
+                costs the same as <code>i / 3</code>.
+            </p>
+
+            <h3>Dividing by a fixed number</h3>
+            <p>
+                When the code always divides by the same number, like <code>i % 3</code>, the
+                compiler knows that number before the program runs. Compilers for languages like C,
+                C# and Rust use this to skip the divide. They use a multiply (about 3 cycles) and a
+                shift (1 cycle) instead.
+            </p>
+            <p>
+                For unsigned 32-bit numbers, <code>i / 3</code> gives the same answer as
+                <code>(i &times; 2863311531) &gt;&gt; 33</code>. The large number is
+                (2<sup>33</sup> + 1) &divide; 3. Multiplying by it and then shifting right by 33
+                bits, which divides by 2<sup>33</sup>, works out the same as dividing by 3. For
+                <code>i = 10</code>:
+            </p>
+            <ul>
+                <li>10 &times; 2,863,311,531 = 28,633,115,310</li>
+                <li>28,633,115,310 &divide; 2<sup>33</sup> = 3.33&hellip;, which rounds down to <strong>3</strong></li>
+                <li>The remainder is 10 &minus; 3 &times; 3 = <strong>1</strong>, so 10 isn't a multiple of 3</li>
+            </ul>
+            <p>
+                To check whether a number divides evenly, as in <code>i % 3 == 0</code>, compilers
+                can skip the remainder and use one multiply and one comparison:
+            </p>
+            <figure class="code-figure">
+                <figcaption>x86 assembly</figcaption>
+                <pre class="code-block"><code class="language-nasm">imul eax, edi, 0xAAAAAAAB   ; i * 2863311531, keeping the low 32 bits
+cmp  eax, 0x55555555        ; at most this? then i is divisible by 3</code></pre>
+            </figure>
+            <p>
+                That takes about 4 cycles instead of 10 to 40, which is almost as cheap as comparing
+                and adding.
+            </p>
+        </section>
+
+        <section class="page-part" id="conclusion" aria-labelledby="conclusion-title">
+            <h2 id="conclusion-title">Conclusion</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Rough costs</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Operation</th>
+                            <th scope="col">Cycles</th>
+                            <th scope="col">Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Add</td><td>About 1</td><td>All the carries are worked out at once</td></tr>
+                        <tr><td>Compare</td><td>About 1, plus the jump</td><td>A subtraction that only keeps the flags</td></tr>
+                        <tr><td>Wrong jump guess</td><td>About 15 to 20</td><td>The pipeline throws work away</td></tr>
+                        <tr><td>Divide or remainder</td><td>About 10 to 40</td><td>Done in rounds, like long division</td></tr>
+                        <tr><td>Divide by a fixed number</td><td>About 4</td><td>The compiler uses a multiply and a shift</td></tr>
+                        <tr><td>Read from RAM</td><td>200 or more</td><td>The data is far from the CPU</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                These numbers vary between CPUs, but the order doesn't: adding and comparing are
+                cheap, dividing is slower, and compilers close most of that gap when the divisor is
+                fixed. Reading from RAM or guessing a jump wrong costs more than any of the maths.
+            </p>
+            <p>
+                For my two Fizz Buzz solutions, counting looks faster at first because it compares
+                and adds while the other divides. But the code always divides by 3 and 5, so a
+                compiler can swap each divide for a multiply and a comparison. That makes the
+                dividing version almost as cheap. Both versions also have the same <code>if</code>
+                checks in the same pattern, so neither gains anything there. What's left is a few
+                cycles per number, a few microseconds at LeetCode's largest input. That's not enough
+                to pick the counting version over code that's easier to follow.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-bar">
+            <nav class="socials" aria-label="Footer social links">
+                <a href="https://github.com/Nathan-Dinh"><img src="../../public/icons/github.svg" alt="">GitHub</a>
+                <a href="https://www.linkedin.com/in/nathandinh67/"><img src="../../public/icons/linkedin.svg" alt="">LinkedIn</a>
+                <a href="mailto:n.dinh72943@gmail.com"><img src="../../public/icons/email.svg" alt="">Email</a>
+                <a href="../../public/documents/nathan_dinh_resume.pdf"><img src="../../public/icons/resume.svg" alt="">Resume</a>
+            </nav>
+            <p>&copy; 2026 Nathan Dinh</p>
+        </div>
+        <p class="footer-name" aria-hidden="true">Nathan Dinh</p>
+    </footer>
+
+    <!-- Syntax highlighting for the assembly examples. The colors come from styles.css. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-nasm.min.js"></script>
+    <script src="../../public/script.js"></script>
+</body>
+</html>

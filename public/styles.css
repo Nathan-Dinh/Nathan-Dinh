@@ -9,6 +9,13 @@
     --muted: #5f594f;
     --line: #c4bcae;
     --link-selected: var(--text); /* Links use the browser's default color until hovered or selected, then turn the text color. */
+    /* Code highlighting. Muted, warm tones that sit with the paper background; each one reads at
+       better than 4.5:1 against the white code block. */
+    --code-keyword: #8a3b12;
+    --code-string: #2f6b3a;
+    --code-number: #8a5a00;
+    --code-function: #1d4f8a;
+    --code-comment: var(--muted);
     /* Spacing: every margin, padding, and gap below uses this scale.
        1  inside small things: tag height, a key's sides, a short list gap
        2  closely related items: tag to tag, icon to label, heading to its text
@@ -322,53 +329,93 @@ footer .link-preview {
     font-size: 0.875rem;
 }
 
-/* ---------- Carousel ---------- */
-/* Every card sits in the same grid cell, so the stage is as tall as the tallest card.
-   The stage spans the whole window so side cards can show in the gutters, but the left padding
-   puts the selected card on the page's left edge, under the tabs. */
-.carousel-stage {
-    --page-edge: calc((100% - var(--content-width)) / 2);
-    display: grid;
-    align-items: center;
-    justify-content: start;
-    padding: var(--space-4) 0 var(--space-4) var(--page-edge);
-    overflow: hidden;
-    cursor: grab;
-    touch-action: pan-y;
-    -webkit-user-select: none;
-    user-select: none;
-    /* Earlier cards fade out across the left gutter, so the selected card itself never fades. */
-    mask-image: linear-gradient(to right, transparent, #000 var(--page-edge), #000 calc(100% - var(--space-4)), transparent);
+/* ---------- Problem lists ---------- */
+/* A plain list of solved problems, one row each, lined up with the tabs above it. */
+.problem-stage {
+    width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--space-4) 0;
 }
 
-/* With one card there's nothing to drag to. */
-.carousel-stage:has(.card:only-child) {
-    cursor: default;
+.problem-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+
+.problem-list li {
+    border-bottom: 1px solid var(--line);
+}
+
+.problem-list a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    min-height: var(--tap);
+    padding: var(--space-3) 0;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.problem-list a:focus .problem-title {
+    text-decoration: underline 2px;
+}
+
+@media (hover: hover) {
+    .problem-list a:hover .problem-title {
+        text-decoration: underline 2px;
+    }
+}
+
+.problem-difficulty {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.problem-title {
+    flex: 1;
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+}
+
+/* Column names over a list, styled like a table's header row. The list's own top line is
+   dropped so the header's darker line is the only one above the first row. */
+.problem-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--text);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.problem-head + .problem-list {
+    border-top: 0;
+}
+
+/* ---------- Project cards ---------- */
+/* Every project at once, two to a row, lined up with the tabs above it. On a phone the cards
+   stack in one column. */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--space-4) 0;
 }
 
 .card {
     position: relative;
-    grid-area: 1 / 1;
-    width: var(--card-w);
     overflow: hidden;
     background: var(--surface);
     border-radius: 12px;
     cursor: pointer;
-    transition: transform 0.45s ease, opacity 0.45s ease, translate 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* While dragging, cards follow the pointer directly instead of animating. */
-.carousel-stage.is-dragging,
-.carousel-stage.is-dragging .card {
-    cursor: grabbing;
-}
-
-.carousel-stage.is-dragging .card {
-    transition: none;
-}
-
-.card.is-hidden {
-    pointer-events: none;
+    transition: translate 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-image,
@@ -379,7 +426,7 @@ footer .link-preview {
 }
 
 /* The card shows only its image. The title, description and tech stack stay in the page for
-   screen readers and search engines, and the title's link is what Enter and a tap open. */
+   screen readers and search engines, and the title's link is what Enter and a click open. */
 .card h3,
 .card p,
 .card .tags {
@@ -401,24 +448,12 @@ footer .link-preview {
 }
 
 /* Hovering lifts a card slightly off the page with a soft shadow under it, like a print pinned to a
-   wall. carousel.js positions cards with transform, so the lift uses translate, which adds to it.
-   The shadow is kept short enough to fit inside the stage's padding without being cut off. */
+   wall. */
 @media (hover: hover) {
     .card:hover {
         translate: 0 -4px;
         box-shadow: 0 8px 16px rgb(0 0 0 / 0.12);
     }
-
-    /* No lifting while a drag is moving the cards. */
-    .carousel-stage.is-dragging .card {
-        translate: none;
-        box-shadow: none;
-    }
-}
-
-/* A side card's link only selects the card, like the rest of the card does. */
-.card:not(.is-active) a {
-    pointer-events: none;
 }
 
 /* ---------- Project pages ---------- */
@@ -485,13 +520,205 @@ footer .link-preview {
     margin: 0 0 var(--space-3);
 }
 
-.project-page ul {
-    margin: 0;
+.project-page ul,
+.project-page ol {
+    margin: 0 0 var(--space-3);
     padding-left: var(--space-4);
+}
+
+/* "On this page": links to the parts of a long note, set off like the article meta. */
+.page-contents {
+    margin: var(--space-5) 0 0;
+    padding: var(--space-3) 0;
+    border-block: 1px solid var(--line);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.project-page .page-contents-title {
+    margin: 0 0 var(--space-2);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.page-contents ol {
+    margin: 0;
+}
+
+/* Each part of a note starts with a line across. The scroll margin keeps the heading clear of
+   the top of the window when a contents link jumps to it. */
+.page-part {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--space-4);
+}
+
+.project-page .page-part > h2 {
+    margin-top: 0;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+/* A smaller heading inside a section. */
+.project-page h3 {
+    margin: var(--space-5) 0 var(--space-2);
+    font-size: 1.125rem;
+    line-height: 1.3;
 }
 
 .project-page li + li {
     margin-top: var(--space-2);
+}
+
+/* Code in a sentence, and whole blocks of code. A long line scrolls inside its block
+   rather than widening the page. */
+.project-page code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+    font-size: 0.875em;
+}
+
+.project-page :not(pre) > code {
+    padding: 0.1em 0.3em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.code-block {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    line-height: 1.6;
+    tab-size: 4;
+}
+
+/* A code block with its language named in small gray capitals above it. */
+.code-figure {
+    margin: 0 0 var(--space-3);
+}
+
+.code-figure figcaption {
+    margin-bottom: var(--space-2);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.code-figure .code-block {
+    margin: 0;
+}
+
+/* ---------- Tables ---------- */
+/* Lined rows like the problem list. A table wider than a phone scrolls sideways in its own box
+   rather than widening the page. */
+.table-wrap {
+    margin: 0 0 var(--space-4);
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table caption {
+    margin-bottom: var(--space-2);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.data-table th,
+.data-table td {
+    padding: var(--space-2) var(--space-3) var(--space-2) 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.data-table thead th {
+    border-bottom-color: var(--text);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.data-table tbody th {
+    font-weight: 600;
+}
+
+/* The "…" row standing in for the numbers skipped between 6 and 15. */
+.data-table-gap {
+    color: var(--muted);
+}
+
+/* A counter that matched on this number. */
+.data-table mark {
+    padding: 0 0.25em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* Token colors for Prism.js, which wraps each part of the code in a span with these classes.
+   Without the script the code is still shown, just in one color. */
+.token.comment,
+.token.prolog {
+    color: var(--code-comment);
+    font-style: italic;
+}
+
+.token.keyword,
+.token.builtin,
+.token.class-name {
+    color: var(--code-keyword);
+}
+
+.token.string,
+.token.template-string,
+.token.triple-quoted-string {
+    color: var(--code-string);
+}
+
+/* The ${...} inside a template string is code, not text. */
+.token.interpolation {
+    color: var(--text);
+}
+
+.token.number,
+.token.boolean {
+    color: var(--code-number);
+}
+
+.token.function,
+.token.variable {
+    color: var(--code-function);
+}
+
+/* Assembly: jump targets like "skip:". Registers use the variable color above. */
+.token.label {
+    color: var(--code-keyword);
+}
+
+.token.operator,
+.token.punctuation {
+    color: var(--muted);
 }
 
 /* Follows the reading column rather than the full page width that other section headings use. */
@@ -611,16 +838,12 @@ footer {
         padding-block: var(--space-3);
     }
 
-    /* The card lines up with the rest of the page, and side cards show in the gutters. */
-    .carousel-stage {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 0 var(--space-3);
-        mask-image: none;
-    }
-
-    .card,
     .card-placeholder {
         width: 100%;
+    }
+
+    .card-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
