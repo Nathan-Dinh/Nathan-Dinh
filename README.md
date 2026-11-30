@@ -6,7 +6,7 @@
 
 ## Introduction
 
-I'm a full-stack developer in Kitchener, ON, working mainly in C# and JavaScript. I'm the founder and only developer of [Workzo](https://workzo.ca), a client-work platform for freelancers.
+I'm a full-stack developer who builds products from start to finish, from the database and API to the interface people use. I like software that's reliable, easy to change, and simple to use.
 
 ## Favourite stack
 
